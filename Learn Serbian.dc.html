@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-7a70979f-dd63-48ad-b369-2a637ff62527/styles.css">
+<script src="_ds/organic-7a70979f-dd63-48ad-b369-2a637ff62527/_ds_bundle.js"></script>
+<style>
+  :root { --edge: clamp(20px, 5vw, 72px); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; text-wrap: pretty; overflow-x: clip; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  a { color: var(--color-accent-700); text-underline-offset: 3px; }
+  a:hover { color: var(--color-accent); }
+</style>
+</helmet>
+
+<div style="background: var(--color-bg); color: var(--color-text); min-height: 100vh; font-family: var(--font-body);">
+
+  <nav class="nav" style="max-width: 1180px; margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge);">
+    <span class="nav-brand">Zdravo</span>
+    <a href="#alphabet" style="white-space: nowrap;">Alphabet</a>
+    <a href="#learn" style="white-space: nowrap;">What you learn</a>
+    <a href="#phrases" style="white-space: nowrap;">Phrases</a>
+    <a href="#book" style="white-space: nowrap;">Book a lesson</a>
+    <a href="#practice" style="white-space: nowrap;">Practice</a>
+    <a href="#start" class="btn btn-primary">Start free</a>
+  </nav>
+
+  <div style="max-width: 1180px; margin: 0 auto; padding: 0 var(--edge);">
+
+    <!-- HERO -->
+    <section style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px clamp(32px, 5vw, 80px); align-items: center; padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 80px);">
+      <div aria-hidden="true" style="position: absolute; right: -180px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: var(--color-accent-2-200); z-index: 0; pointer-events: none;"></div>
+      <div style="position: relative; z-index: 1;">
+        <span style="display: inline-block; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin-bottom: 20px;">Serbian for English speakers</span>
+        <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 5.6vw, 72px); line-height: 1.06; letter-spacing: -0.02em; margin: 0;">Learn Serbian,<br>one word at a time.</h1>
+        <p style="font-size: 17px; line-height: 1.65; max-width: 46ch; margin: 24px 0 0; color: color-mix(in srgb, var(--color-text) 82%, transparent);">Start from the very first letter. Serbian is written exactly as it sounds — so once you know the alphabet, you can read every word on the page. We'll get you there gently, in five minutes a day.</p>
+        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: 32px;">
+          <a href="#start" class="btn btn-primary">Start learning</a>
+          <a href="#alphabet" class="btn btn-ghost">Try the alphabet</a>
+        </div>
+      </div>
+
+      <!-- interactive word card -->
+      <div class="card elev-md" id="alphabet" style="position: relative; z-index: 1; padding: clamp(24px, 3vw, 34px); scroll-margin-top: 90px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <span class="card-kicker">Say it in Serbian</span>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" onClick="{{ setCyr }}" style="{{ cyrBtnStyle }}">Ћирилица</button>
+            <button type="button" onClick="{{ setLat }}" style="{{ latBtnStyle }}">Latinica</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(20px, 3vw, 32px) 0 clamp(12px, 2vw, 20px);">
+          <span style="font-family: var(--font-heading); font-size: clamp(46px, 6vw, 66px); line-height: 1.05; color: var(--color-accent); letter-spacing: -0.01em;">{{ wordMain }}</span>
+          <span style="font-size: 15px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin-top: 14px;">{{ wordPron }}</span>
+          <span style="font-family: var(--font-heading); font-size: 22px; margin-top: 10px; color: var(--color-text);">{{ wordEn }}</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--color-neutral-200); padding-top: 16px;">
+          <button type="button" class="btn btn-secondary btn-icon" aria-label="Previous word" onClick="{{ prev }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 55%, transparent);">{{ counter }}</span>
+          <button type="button" class="btn btn-primary btn-icon" aria-label="Next word" onClick="{{ next }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section aria-label="Serbian at a glance" style="padding: clamp(24px, 4vw, 48px) 0;">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px;">
+        <div><p style="font-family: var(--font-heading); font-size: clamp(34px, 3.4vw, 46px); color: var(--color-accent); margin: 0;">30</p><p style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 68%, transparent); margin: 10px 0 0;">Letters, one per sound</p></div>
+        <div><p style="font-family: var(--font-heading); font-size: clamp(34px, 3.4vw, 46px); color: var(--color-accent-2-700); margin: 0;">2</p><p style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 68%, transparent); margin: 10px 0 0;">Alphabets, learned together</p></div>
+        <div><p style="font-family: var(--font-heading); font-size: clamp(34px, 3.4vw, 46px); color: var(--color-accent); margin: 0;">0</p><p style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 68%, transparent); margin: 10px 0 0;">Silent letters to trip on</p></div>
+        <div><p style="font-family: var(--font-heading); font-size: clamp(34px, 3.4vw, 46px); color: var(--color-accent); margin: 0;">5</p><p style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 68%, transparent); margin: 10px 0 0;">Minutes a day to start</p></div>
+      </div>
+    </section>
+
+    <!-- WHAT YOU LEARN -->
+    <section id="learn" style="padding: clamp(40px, 6vw, 80px) 0 clamp(24px, 4vw, 48px); scroll-margin-top: 80px;">
+      <span style="display: inline-block; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin-bottom: 8px;">What you learn</span>
+      <h2 style="font-family: var(--font-heading); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 40px; max-width: 20ch;">A path built for the very first day.</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(40px, 6vw, 88px);">
+        <div style="display: grid; grid-template-columns: 22px 1fr; gap: 18px; align-items: start;">
+          <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: var(--color-accent); margin-top: 8px;"></span>
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.2; margin: 0 0 10px;">One letter, one sound</h3>
+            <p style="font-size: 15.5px; line-height: 1.65; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Serbian follows a simple rule: <em>write as you speak, read as it is written.</em> No spelling puzzles — learn the 30 letters and you can pronounce anything.</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 22px 1fr; gap: 18px; align-items: start;">
+          <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: var(--color-accent-2-700); margin-top: 8px;"></span>
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.2; margin: 0 0 10px;">Both alphabets, side by side</h3>
+            <p style="font-size: 15.5px; line-height: 1.65; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Serbian uses Cyrillic and Latin equally. You'll read both from the start, so signs, menus and messages never look like a wall.</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 22px 1fr; gap: 18px; align-items: start;">
+          <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: var(--color-accent); margin-top: 8px;"></span>
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.2; margin: 0 0 10px;">Phrases you'll actually use</h3>
+            <p style="font-size: 15.5px; line-height: 1.65; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Order a coffee, greet a neighbour, ask a name. Every lesson ends with something you could say out loud today.</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 22px 1fr; gap: 18px; align-items: start;">
+          <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: var(--color-accent-2-700); margin-top: 8px;"></span>
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.2; margin: 0 0 10px;">A little culture in every lesson</h3>
+            <p style="font-size: 15.5px; line-height: 1.65; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Learn where a word comes from, when to use <em>ti</em> or <em>vi</em>, and the small warmth behind a Serbian <em>hvala</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHRASES -->
+    <section id="phrases" style="padding: clamp(40px, 6vw, 80px) 0 clamp(24px, 4vw, 48px); scroll-margin-top: 80px;">
+      <span style="display: inline-block; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin-bottom: 8px;">Your first phrasebook</span>
+      <h2 style="font-family: var(--font-heading); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 40px; max-width: 22ch;">Six things worth knowing on day one.</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px);">
+        <div class="card elev-sm" style="padding: 22px 24px;">
+          <span class="tag tag-accent-2" style="align-self: flex-start;">Здраво · Zdravo</span>
+          <p style="font-size: 14px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--color-text) 58%, transparent); margin: 4px 0 0;">ZDRAH-vo</p>
+          <p class="card-title" style="margin: 0;">Hello</p>
+        </div>
+        <div class="card elev-sm" style="padding: 22px 24px;">
+          <span class="tag tag-accent-2" style="align-self: flex-start;">Хвала · Hvala</span>
+          <p style="font-size: 14px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--color-text) 58%, transparent); margin: 4px 0 0;">HVAH-lah</p>
+          <p class="card-title" style="margin: 0;">Thank you</p>
+        </div>
+        <div class="card elev-sm" style="padding: 22px 24px;">
+          <span class="tag tag-accent-2" style="align-self: flex-start;">Како си? · Kako si?</span>
+          <p style="font-size: 14px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--color-text) 58%, transparent); margin: 4px 0 0;">KAH-ko see</p>
+          <p class="card-title" style="margin: 0;">How are you?</p>
+        </div>
+        <div class="card elev-sm" style="padding: 22px 24px;">
+          <span class="tag tag-accent-2" style="align-self: flex-start;">Молим · Molim</span>
+          <p style="font-size: 14px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--color-text) 58%, transparent); margin: 4px 0 0;">MOH-leem</p>
+          <p class="card-title" style="margin: 0;">Please / you're welcome</p>
+        </div>
+        <div class="card elev-sm" style="padding: 22px 24px;">
+          <span class="tag tag-accent-2" style="align-self: flex-start;">Извините · Izvinite</span>
+          <p style="font-size: 14px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--color-text) 58%, transparent); margin: 4px 0 0;">eez-VEE-nee-teh</p>
+          <p class="card-title" style="margin: 0;">Excuse me / sorry</p>
+        </div>
+        <div class="card elev-sm" style="padding: 22px 24px;">
+          <span class="tag tag-accent-2" style="align-self: flex-start;">Пријатно · Prijatno</span>
+          <p style="font-size: 14px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--color-text) 58%, transparent); margin: 4px 0 0;">PREE-yaht-no</p>
+          <p class="card-title" style="margin: 0;">Enjoy / farewell</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT / PHOTO -->
+    <section style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: center; padding: clamp(40px, 6vw, 80px) 0;">
+      <div>
+        <span style="display: inline-block; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin-bottom: 8px;">Made to feel like a place</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.015em; margin: 0;">Language is a doorway, not a test.</h2>
+        <p style="font-size: 15.5px; line-height: 1.65; margin: 24px 0 0; max-width: 46ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Every lesson carries a bit of the country behind the words — a café in Belgrade, a song on the radio, the way friends greet each other twice. You're not just memorising; you're getting ready to belong.</p>
+      </div>
+      <figure class="washed" style="margin: 0; border-radius: calc(2 * var(--radius-lg)); overflow: hidden; width: 100%; aspect-ratio: 4 / 5;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="serbia-photo" shape="rect" placeholder="Drop a photo of Serbia — a street, a café, a landscape" hint-size="100%,100%" style="width:100%;height:100%;"></x-import>
+      </figure>
+    </section>
+
+    <!-- QUOTE -->
+    <section style="padding: clamp(32px, 5vw, 64px) 0;">
+      <figure style="margin: 0;">
+        <blockquote style="font-family: var(--font-heading); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.28; max-width: 24ch; margin: 0;">I could order coffee in Serbian after a week. By month two I was reading street signs out loud, and getting them right.</blockquote>
+        <figcaption style="font-size: 15.5px; line-height: 1.65; margin: 20px 0 0; color: color-mix(in srgb, var(--color-text) 68%, transparent);">— Maya, learning from London</figcaption>
+      </figure>
+    </section>
+
+    <!-- CLOSE / SIGNUP -->
+    <section id="start" style="padding: 0 0 clamp(48px, 6vw, 80px); scroll-margin-top: 80px;">
+      <div style="background: var(--color-accent-2-100); border-radius: calc(2 * var(--radius-lg)); padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 64px);">
+        <h3 style="font-family: var(--font-heading); font-size: clamp(26px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.015em; margin: 0;">Say your first Serbian word today.</h3>
+        <p style="font-size: 15.5px; line-height: 1.65; margin: 16px 0 0; max-width: 52ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Free to begin, no card needed. Start with the alphabet and a handful of phrases — five minutes is all it takes.</p>
+        <div style="display: flex; gap: var(--space-3); align-items: center; max-width: 480px; margin-top: 28px; flex-wrap: wrap;">
+          <input class="input" type="email" placeholder="you@example.com" aria-label="Email address" style="flex: 1; min-width: 220px;">
+          <a href="#" class="btn btn-primary">Start learning</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK A LESSON -->
+    <section id="book" style="padding: clamp(40px, 6vw, 80px) 0; scroll-margin-top: 80px;">
+      <span style="display: inline-block; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin-bottom: 8px;">Book a lesson</span>
+      <h2 style="font-family: var(--font-heading); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; max-width: 20ch;">Learn one-to-one with a Serbian teacher.</h2>
+      <p style="font-size: 15.5px; line-height: 1.65; margin: 0; max-width: 52ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Pick a teacher, choose a time that suits you, and pay securely. Lessons happen over video — you'll get a link by email.</p>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); margin-top: 40px; align-items: start;">
+        <!-- LEFT: teachers + calendar -->
+        <div style="display: flex; flex-direction: column; gap: 32px;">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 18px; margin: 0 0 14px;">Choose your teacher</h3>
+            <div style="display: grid; gap: 12px;">
+              <button type="button" onClick="{{ selT0 }}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; border-radius: var(--radius-lg); border: 1px solid var(--color-neutral-200); background: var(--color-surface); cursor: pointer; font-family: var(--font-body);">
+                <span style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent-100); color: var(--color-accent-800); display: flex; align-items: center; justify-content: center; font-family: Arial; font-size: 16px; flex: none">JP</span>
+                
+                <span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 62%, transparent); margin-top: 3px; width: 301px; height: 25px">Conversation &amp; pronunciation · 30 min</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none;"><span style="font-family: var(--font-heading); font-size: 18px; color: var(--color-accent);">€18</span><sc-if value="{{ t0sel }}" hint-placeholder-val="{{ false }}"><span class="tag tag-accent">Selected</span></sc-if></span>
+              </button>
+              <button type="button" onClick="{{ selT1 }}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; border-radius: var(--radius-lg); border: 1px solid var(--color-neutral-200); background: var(--color-surface); cursor: pointer; font-family: var(--font-body);">
+                <span style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent-2-100); color: var(--color-accent-2-800); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 16px; flex: none;">MJ</span>
+                <span style="flex: 1; min-width: 0;"><span style="display: block; font-family: var(--font-heading); font-size: 17px; line-height: 1.2;">Miloš Jovanović</span><span style="display: block; font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 62%, transparent); margin-top: 3px;">Grammar &amp; writing · 45 min</span></span>
+                <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none;"><span style="font-family: var(--font-heading); font-size: 18px; color: var(--color-accent-2-700);">€22</span><sc-if value="{{ t1sel }}" hint-placeholder-val="{{ false }}"><span class="tag tag-accent-2">Selected</span></sc-if></span>
+              </button>
+              <button type="button" onClick="{{ selT2 }}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; border-radius: var(--radius-lg); border: 1px solid var(--color-neutral-200); background: var(--color-surface); cursor: pointer; font-family: var(--font-body);">
+                <span style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent-100); color: var(--color-accent-800); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 16px; flex: none;">AN</span>
+                <span style="flex: 1; min-width: 0;"><span style="display: block; font-family: var(--font-heading); font-size: 17px; line-height: 1.2;">Ana Nikolić</span><span style="display: block; font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 62%, transparent); margin-top: 3px;">For absolute beginners · 30 min</span></span>
+                <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none;"><span style="font-family: var(--font-heading); font-size: 18px; color: var(--color-accent);">€16</span><sc-if value="{{ t2sel }}" hint-placeholder-val="{{ false }}"><span class="tag tag-accent">Selected</span></sc-if></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card elev-sm" style="padding: clamp(18px, 2.4vw, 26px);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <h3 style="font-family: var(--font-heading); font-size: 20px; margin: 0;">{{ monthLabel }}</h3>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-secondary btn-icon" aria-label="Previous month" onClick="{{ prevMonth }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" class="btn btn-secondary btn-icon" aria-label="Next month" onClick="{{ nextMonth }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px;">
+              <span style="text-align: center; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 50%, transparent);">Mon</span>
+              <span style="text-align: center; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 50%, transparent);">Tue</span>
+              <span style="text-align: center; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 50%, transparent);">Wed</span>
+              <span style="text-align: center; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 50%, transparent);">Thu</span>
+              <span style="text-align: center; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 50%, transparent);">Fri</span>
+              <span style="text-align: center; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 50%, transparent);">Sat</span>
+              <span style="text-align: center; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 50%, transparent);">Sun</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+                <button type="button" disabled="{{ d.disabled }}" onClick="{{ d.onClick }}" style="{{ d.style }}">{{ d.label }}</button>
+              </sc-for>
+            </div>
+            <div style="margin-top: 22px;">
+              <h4 style="font-family: var(--font-heading); font-size: 15px; margin: 0 0 12px;">Available times</h4>
+              <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                  <sc-for list="{{ slotList }}" as="s" hint-placeholder-count="6">
+                    <button type="button" onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noDate }}" hint-placeholder-val="{{ true }}">
+                <p style="font-size: 14px; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin: 0;">Pick a day above to see available times.</p>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: summary + payment -->
+        <div class="card elev-md" style="padding: clamp(22px, 2.6vw, 30px); position: sticky; top: 20px;">
+          <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+            <span class="card-kicker">Your booking</span>
+            <div style="display: flex; flex-direction: column; margin: 14px 0 4px;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 15px;"><span style="color: color-mix(in srgb, var(--color-text) 60%, transparent);">Teacher</span><span style="font-family: var(--font-heading); text-align: right;">{{ sumTeacher }}</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 15px;"><span style="color: color-mix(in srgb, var(--color-text) 60%, transparent);">Date</span><span style="font-family: var(--font-heading); text-align: right;">{{ sumDate }}</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 15px;"><span style="color: color-mix(in srgb, var(--color-text) 60%, transparent);">Time</span><span style="font-family: var(--font-heading); text-align: right;">{{ sumSlot }}</span></div>
+            </div>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--color-neutral-200); padding-top: 16px; margin-top: 6px;">
+              <span style="color: color-mix(in srgb, var(--color-text) 60%, transparent); font-size: 15px;">Total</span>
+              <span style="font-family: var(--font-heading); font-size: 28px; color: var(--color-accent);">{{ sumPrice }}</span>
+            </div>
+            <h4 style="font-family: var(--font-heading); font-size: 15px; margin: 22px 0 10px;">Payment method</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <button type="button" onClick="{{ setPayCard }}" style="{{ payCardStyle }}">Card</button>
+              <button type="button" onClick="{{ setPayPal }}" style="{{ payPaypalStyle }}">PayPal</button>
+            </div>
+            <sc-if value="{{ isCard }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;">
+                <input class="input" placeholder="Card number" aria-label="Card number" inputmode="numeric">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <input class="input" placeholder="MM / YY" aria-label="Expiry date">
+                  <input class="input" placeholder="CVC" aria-label="Security code" inputmode="numeric">
+                </div>
+              </div>
+            </sc-if>
+            <button type="button" class="btn btn-primary btn-block" disabled="{{ notReady }}" onClick="{{ confirm }}" style="margin-top: 18px;">Confirm &amp; pay {{ sumPrice }}</button>
+            <p style="display: flex; align-items: center; gap: 6px; justify-content: center; font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 58%, transparent); margin: 12px 0 0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Secure payment · free cancellation up to 24h before</p>
+          </sc-if>
+          <sc-if value="{{ confirmed }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px 0;">
+              <span style="width: 56px; height: 56px; border-radius: 50%; background: var(--color-accent-2-100); display: flex; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-2-700)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              <h3 style="font-family: var(--font-heading); font-size: 24px; margin: 10px 0 0;">You're booked!</h3>
+              <p style="font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent); margin: 6px 0 0;">{{ sumDate }} at {{ sumSlot }} with {{ sumTeacher }}. A video link is on its way to your inbox.</p>
+              <button type="button" class="btn btn-ghost" style="margin-top: 16px;" onClick="{{ reset }}">Book another lesson</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE CHAT -->
+    <section id="practice" style="padding: clamp(40px, 6vw, 80px) 0; scroll-margin-top: 80px;">
+      <span style="display: inline-block; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin-bottom: 8px;">Practice</span>
+      <h2 style="font-family: var(--font-heading); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; max-width: 20ch;">Chat your way into Serbian.</h2>
+      <p style="font-size: 15.5px; line-height: 1.65; margin: 0; max-width: 52ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Type in English and your tutor answers with the Serbian phrase, how to say it, and what it means. Tap a starter below to begin.</p>
+
+      <div class="card elev-md" style="margin-top: 32px; padding: 0; max-width: 760px; overflow: hidden; gap: 0;">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--color-neutral-200);">
+          <span style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent-100); color: var(--color-accent-800); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 15px;">SR</span>
+          <span style="flex: 1;"><span style="display: block; font-family: var(--font-heading); font-size: 16px;">Serbian tutor</span><span style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 58%, transparent);"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent-2-700);"></span>Online now</span></span>
+        </div>
+        <div id="sr-chat-scroll" style="height: 380px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: var(--color-neutral-100);">
+          <sc-for list="{{ chatMessages }}" as="m" hint-placeholder-count="1">
+            <div style="{{ m.wrapStyle }}"><div style="{{ m.style }}">{{ m.text }}</div></div>
+          </sc-for>
+          <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; justify-content: flex-start;"><div style="padding: 11px 15px; border-radius: 18px 18px 18px 4px; background: var(--color-surface); box-shadow: var(--shadow-sm); font-size: 14px; color: color-mix(in srgb, var(--color-text) 55%, transparent);">Tutor is typing…</div></div>
+          </sc-if>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 16px 0;">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.onClick }}" class="tag tag-outline" style="cursor: pointer; background: transparent; font-family: var(--font-body);">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 14px 16px 16px; align-items: center;">
+          <input class="input" value="{{ chatInput }}" onInput="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" placeholder="Ask how to say something…" aria-label="Your message" style="flex: 1;">
+          <button type="button" class="btn btn-primary btn-icon" aria-label="Send message" onClick="{{ sendChat }}" disabled="{{ busy }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <footer style="padding: clamp(24px, 4vw, 40px) 0; font-size: 13px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 65%, transparent); border-top: 1px solid var(--color-neutral-200);">
+      Zdravo — learn Serbian from the first letter. Хвала што сте свратили.
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    script: 'cyr', i: 0,
+    teacher: null, vy: new Date().getFullYear(), vm: new Date().getMonth(),
+    date: null, slot: null, pay: 'card', confirmed: false,
+    messages: [{ role: 'assistant', text: "Zdravo! I'm your Serbian tutor. Ask me how to say anything in English, or tap a starter below and we'll begin." }],
+    input: '', busy: false,
+  };
+
+  teachers = [
+    { name: 'Jelena Petrović', spec: 'Conversation & pronunciation', price: 18, dur: '30 min' },
+    { name: 'Miloš Jovanović', spec: 'Grammar & writing', price: 22, dur: '45 min' },
+    { name: 'Ana Nikolić', spec: 'For absolute beginners', price: 16, dur: '30 min' },
+  ];
+  slots = ['09:00', '10:30', '12:00', '14:00', '16:00', '17:30'];
+
+  words = [
+    { cyr: 'Здраво',    lat: 'Zdravo',    pron: 'ZDRAH-vo',      en: 'Hello' },
+    { cyr: 'Хвала',     lat: 'Hvala',     pron: 'HVAH-lah',      en: 'Thank you' },
+    { cyr: 'Молим',     lat: 'Molim',     pron: 'MOH-leem',      en: 'Please' },
+    { cyr: 'Добар дан', lat: 'Dobar dan', pron: 'DOH-bar dahn',  en: 'Good day' },
+    { cyr: 'Живели',    lat: 'Živeli',    pron: 'ZHEE-veh-lee',  en: 'Cheers' },
+    { cyr: 'Волим те',  lat: 'Volim te',  pron: 'VOH-leem teh',  en: 'I love you' },
+  ];
+
+  toggle(base, active) {
+    return {
+      cursor: 'pointer',
+      fontFamily: 'var(--font-body)',
+      fontSize: '13px',
+      fontWeight: 600,
+      padding: '6px 14px',
+      borderRadius: '999px',
+      border: '1px solid ' + (active ? 'var(--color-accent)' : 'var(--color-neutral-300)'),
+      background: active ? 'var(--color-accent)' : 'transparent',
+      color: active ? '#fff' : 'color-mix(in srgb, var(--color-text) 65%, transparent)',
+    };
+  }
+
+  buildDays() {
+    const y = this.state.vy, m = this.state.vm;
+    const startDow = (new Date(y, m, 1).getDay() + 6) % 7;
+    const dim = new Date(y, m + 1, 0).getDate();
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const cells = [];
+    for (let i = 0; i < startDow; i++) cells.push({ empty: true });
+    for (let d = 1; d <= dim; d++) {
+      const dt = new Date(y, m, d);
+      const iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      cells.push({ empty: false, day: d, iso, disabled: dt < today || dt.getDay() === 0 });
+    }
+    return cells;
+  }
+
+  shift(delta) {
+    let m = this.state.vm + delta, y = this.state.vy;
+    if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+    const now = new Date();
+    if (y < now.getFullYear() || (y === now.getFullYear() && m < now.getMonth())) return;
+    this.setState({ vy: y, vm: m });
+  }
+
+  componentDidUpdate() {
+    const el = document.getElementById('sr-chat-scroll');
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+
+  async send(raw) {
+    const text = (raw != null ? raw : this.state.input).trim();
+    if (!text || this.state.busy) return;
+    const history = [...this.state.messages, { role: 'user', text }];
+    this.setState({ messages: history, input: '', busy: true });
+    const system = "You are a warm, encouraging Serbian language tutor for English-speaking beginners. Keep replies short (2 to 5 sentences). When teaching a phrase, give the Serbian in Latin script with the Cyrillic in parentheses, a simple English-style pronunciation in CAPS-WITH-HYPHENS, and the meaning. Be encouraging and end with a tiny tip or a short follow-up question. Never use markdown or bullet points.";
+    try {
+      if (!window.claude || !window.claude.complete) throw new Error('offline');
+      const reply = await window.claude.complete({ system, max_tokens: 500, messages: history.map(m => ({ role: m.role, content: m.text })) });
+      this.setState(s => ({ messages: [...s.messages, { role: 'assistant', text: reply || "Izvinite — I didn't catch that. Could you say it another way?" }], busy: false }));
+    } catch (e) {
+      this.setState(s => ({ messages: [...s.messages, { role: 'assistant', text: "I couldn't reach your tutor just now. Please try again in a moment." }], busy: false }));
+    }
+  }
+
+  renderVals() {
+    const st = this.state;
+    const tsel = st.teacher != null ? this.teachers[st.teacher] : null;
+    const fmtDate = (iso) => new Date(iso + 'T00:00').toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+    const pill = (on) => ({ padding: '9px 4px', borderRadius: '999px', fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, cursor: 'pointer', textAlign: 'center', border: '1px solid ' + (on ? 'var(--color-accent)' : 'var(--color-neutral-300)'), background: on ? 'var(--color-accent)' : 'transparent', color: on ? '#fff' : 'var(--color-text)' });
+    const days = this.buildDays().map((c) => {
+      if (c.empty) return { label: '', disabled: true, onClick: () => {}, style: { visibility: 'hidden' } };
+      const sel = st.date === c.iso;
+      return { label: String(c.day), disabled: c.disabled,
+        onClick: c.disabled ? () => {} : () => this.setState({ date: c.iso, slot: null, confirmed: false }),
+        style: { height: '40px', width: '100%', borderRadius: '999px', border: 'none', fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: sel ? 700 : 500, cursor: c.disabled ? 'default' : 'pointer', background: sel ? 'var(--color-accent)' : 'transparent', color: sel ? '#fff' : (c.disabled ? 'color-mix(in srgb, var(--color-text) 32%, transparent)' : 'var(--color-text)') } };
+    });
+    const slotList = this.slots.map((s) => ({ label: s, onClick: () => this.setState({ slot: s, confirmed: false }), style: pill(st.slot === s) }));
+    const notReady = !(tsel && st.date && st.slot);
+    const chatMessages = st.messages.map((m) => {
+      const me = m.role === 'user';
+      return { text: m.text,
+        wrapStyle: { display: 'flex', justifyContent: me ? 'flex-end' : 'flex-start' },
+        style: { maxWidth: '80%', padding: '11px 15px', borderRadius: me ? '18px 18px 4px 18px' : '18px 18px 18px 4px', background: me ? 'var(--color-accent)' : 'var(--color-surface)', color: me ? '#fff' : 'var(--color-text)', fontSize: '15px', lineHeight: 1.5, boxShadow: 'var(--shadow-sm)', whiteSpace: 'pre-wrap' } };
+    });
+    const chip = (label, prompt) => ({ label, onClick: () => this.send(prompt) });
+    const isCyr = this.state.script === 'cyr';
+    const w = this.words[this.state.i];
+    const move = (d) => this.setState(s => ({ i: (s.i + d + this.words.length) % this.words.length }));
+    return {
+      wordMain: isCyr ? w.cyr : w.lat,
+      wordPron: w.pron,
+      wordEn: w.en,
+      counter: (this.state.i + 1) + ' / ' + this.words.length,
+      cyrBtnStyle: this.toggle('cyr', isCyr),
+      latBtnStyle: this.toggle('lat', !isCyr),
+      setCyr: () => this.setState({ script: 'cyr' }),
+      setLat: () => this.setState({ script: 'lat' }),
+      prev: () => move(-1),
+      next: () => move(1),
+
+      selT0: () => this.setState({ teacher: 0, confirmed: false }),
+      selT1: () => this.setState({ teacher: 1, confirmed: false }),
+      selT2: () => this.setState({ teacher: 2, confirmed: false }),
+      t0sel: st.teacher === 0, t1sel: st.teacher === 1, t2sel: st.teacher === 2,
+
+      monthLabel: new Date(st.vy, st.vm, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+      prevMonth: () => this.shift(-1),
+      nextMonth: () => this.shift(1),
+      days,
+      hasDate: !!st.date,
+      noDate: !st.date,
+      slotList,
+
+      sumTeacher: tsel ? tsel.name : '—',
+      sumDate: st.date ? fmtDate(st.date) : '—',
+      sumSlot: st.slot || '—',
+      sumPrice: tsel ? '€' + tsel.price : '—',
+      notReady,
+      confirm: () => { if (!notReady) this.setState({ confirmed: true }); },
+      confirmed: st.confirmed,
+      pending: !st.confirmed,
+      reset: () => this.setState({ confirmed: false, date: null, slot: null }),
+
+      isCard: st.pay === 'card',
+      payCardStyle: pill(st.pay === 'card'),
+      payPaypalStyle: pill(st.pay === 'paypal'),
+      setPayCard: () => this.setState({ pay: 'card' }),
+      setPayPal: () => this.setState({ pay: 'paypal' }),
+
+      chatMessages,
+      chatInput: st.input,
+      busy: st.busy,
+      onChatInput: (e) => this.setState({ input: e.target.value }),
+      onChatKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.send(); } },
+      sendChat: () => this.send(),
+      chips: [
+        chip('How do I say good morning?', 'How do I say good morning?'),
+        chip('Teach me to order a coffee', 'Teach me to order a coffee'),
+        chip("How do you say 'my name is…'?", "How do you say 'my name is...'?"),
+        chip('Count to five in Serbian', 'Count to five in Serbian'),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
